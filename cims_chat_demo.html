@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CIMS — AI Analysis Interface</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="cims_chat_demo.css">
+</head>
+
+<body>
+
+  <!-- SPLIT WORKSPACE -->
+  <div class="workspace" id="workspace">
+
+    <!-- FILTER SIDEBAR -->
+    <div class="filter-sidebar" id="filterSidebar">
+      <div class="fs-header">
+        <div class="fs-header-left">
+          <svg class="fs-back-icon" onclick="toggleFilterSidebar()" width="16" height="16" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          <span>Search & Filter</span>
+        </div>
+        <button class="fs-submit-btn-top">Submit</button>
+      </div>
+
+      <div class="fs-body">
+
+        <!-- SAVED FILTER -->
+        <div class="fs-section">
+          <div class="fs-section-header">
+            <span>SAVED FILTER</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </div>
+          <div class="fs-section-content">
+            <div class="fs-input-group row-group">
+              <select class="fs-select">
+                <option value="" disabled selected>Select saved filter</option>
+              </select>
+              <svg class="fs-gear-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+                </path>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- PERIOD FILTER -->
+        <div class="fs-section">
+          <div class="fs-section-header">
+            <span>PERIOD FILTER <svg class="fs-help-icon" width="12" height="12" viewBox="0 0 24 24"
+                fill="currentColor">
+                <circle cx="12" cy="12" r="10" />
+                <path fill="#fff"
+                  d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3v1h-2v-2s3-1 3-2a1 1 0 0 0-2 0H9.09zM11 15h2v2h-2z" />
+              </svg></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </div>
+          <div class="fs-section-content">
+            <div class="fs-input-group">
+              <div class="fs-date-range">
+                <span class="fs-placeholder">Start date:</span>
+                <span class="fs-hyphen">-</span>
+                <span class="fs-placeholder">End date:</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </div>
+            <div class="fs-switch-group">
+              <label class="fs-switch">
+                <input type="checkbox">
+                <span class="fs-slider"></span>
+              </label>
+              <span>Relative date range</span>
+            </div>
+            <div class="fs-switch-group">
+              <label class="fs-switch">
+                <input type="checkbox">
+                <span class="fs-slider"></span>
+              </label>
+              <span>Use UTC timezone</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TEXT SEARCH -->
+        <div class="fs-section">
+          <div class="fs-section-header">
+            <span>TEXT SEARCH <svg class="fs-help-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10" />
+                <path fill="#fff"
+                  d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3v1h-2v-2s3-1 3-2a1 1 0 0 0-2 0H9.09zM11 15h2v2h-2z" />
+              </svg></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </div>
+          <div class="fs-section-content">
+            <div class="fs-input-group row-group fs-field-row">
+              <label>Field</label>
+              <select class="fs-select">
+                <option>All fields</option>
+              </select>
+            </div>
+            <div class="fs-switch-row">
+              <span class="fs-text-green">Contains</span>
+              <label class="fs-switch">
+                <input type="checkbox">
+                <span class="fs-slider"></span>
+              </label>
+              <span class="fs-text-red">Not contains</span>
+            </div>
+            <div class="fs-input-group row-group fs-field-row">
+              <label>Search Term</label>
+              <input type="text" class="fs-input">
+            </div>
+            <div class="fs-actions-row">
+              <button class="fs-action-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path fill="#fff" d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                </svg> Add Extended Group</button>
+              <button class="fs-action-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path fill="#fff" d="M7 12h10" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                </svg> Remove Extended Group</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ATTRIBUTES FILTER -->
+        <div class="fs-section">
+          <div class="fs-section-header">
+            <span>ATTRIBUTES FILTER</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </div>
+          <div class="fs-section-content">
+            <div class="fs-input-group row-group fs-field-row">
+              <label>Attribute</label>
+              <input type="text" class="fs-input fs-input-with-icon" placeholder="Enter attribute name">
+              <svg class="fs-folder-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" />
+              </svg>
+            </div>
+            <div class="fs-actions-row">
+              <button class="fs-action-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path fill="#fff" d="M12 7v10M7 12h10" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                </svg> Add Filter Group</button>
+              <button class="fs-action-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path fill="#fff" d="M7 12h10" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                </svg> Remove Filter Group</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADMIN FILTER -->
+        <div class="fs-section">
+          <div class="fs-section-header">
+            <span>ADMIN FILTER <svg class="fs-help-icon" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="12" r="10" />
+                <path fill="#fff"
+                  d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3v1h-2v-2s3-1 3-2a1 1 0 0 0-2 0H9.09zM11 15h2v2h-2z" />
+              </svg></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </div>
+          <div class="fs-section-content fs-admin-grid">
+            <label>Created</label>
+            <div class="fs-date-range">
+              <span class="fs-placeholder">Start date-</span>
+              <span class="fs-placeholder">End date:</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <label>Changed</label>
+            <div class="fs-date-range">
+              <span class="fs-placeholder">Start date-</span>
+              <span class="fs-placeholder">End date:</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+
+            <label>Case status</label>
+            <select class="fs-select">
+              <option>Any</option>
+            </select>
+
+            <label>Feed</label>
+            <select class="fs-select">
+              <option>Any</option>
+            </select>
+
+            <label>User</label>
+            <select class="fs-select">
+              <option class="fs-placeholder">Select Users</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- MISCELLANEOUS FILTER -->
+        <div class="fs-section" style="border-bottom:none;">
+          <div class="fs-section-header">
+            <span>MISCELLANEOUS FILTER <svg class="fs-help-icon" width="12" height="12" viewBox="0 0 24 24"
+                fill="currentColor">
+                <circle cx="12" cy="12" r="10" />
+                <path fill="#fff"
+                  d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3v1h-2v-2s3-1 3-2a1 1 0 0 0-2 0H9.09zM11 15h2v2h-2z" />
+              </svg></span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="18 15 12 9 6 15"></polyline>
+            </svg>
+          </div>
+          <div class="fs-section-content fs-admin-grid">
+            <label>Status</label>
+            <select class="fs-select">
+              <option>Any</option>
+            </select>
+
+            <label>Source</label>
+            <div class="fs-input-group row-group fs-source-row">
+              <input type="text" class="fs-input" placeholder="Select source">
+              <svg class="fs-folder-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z" />
+              </svg>
+            </div>
+
+            <label>Count:</label>
+            <div class="fs-count-inputs">
+              <input type="text" class="fs-input" placeholder="Enter min valu">
+              <input type="text" class="fs-input" placeholder="Enter max val">
+            </div>
+          </div>
+        </div>
+
+        <div class="fs-save-filter-wrap">
+          <button class="fs-save-btn">Save filter</button>
+        </div>
+
+      </div>
+
+      <div class="fs-footer">
+        <button class="fs-reset-btn">Reset</button>
+        <button class="fs-submit-btn-bottom">Submit</button>
+      </div>
+    </div>
+
+    <!-- LEFT: Cases panel -->
+    <div class="cases-panel" id="casesPanel">
+      <div class="cases-topbar">
+        <div>
+          <div class="cases-topbar-title">Cases</div>
+          <div class="cases-topbar-meta">847 matched</div>
+        </div>
+        <button class="filter-toggle-btn" onclick="toggleFilterSidebar()" title="Toggle Filter">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+        </button>
+      </div>
+      <div class="cases-list" id="casesList">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="divider" id="divider"></div>
+
+    <!-- RIGHT: AI Assistant panel -->
+    <div class="main">
+      <div class="topbar">
+        <div>
+          <div class="topbar-title">AI Analysis</div>
+          <div class="topbar-meta">847 cases loaded as context</div>
+        </div>
+        <div class="model-badge">
+          <span class="model-dot"></span>
+          Claude Sonnet 4.6
+        </div>
+      </div>
+
+      <div class="chat-area" id="chatArea">
+
+        <!-- USER MESSAGE -->
+        <div class="message user">
+          <div class="avatar user">U</div>
+          <div class="bubble">
+            <div class="bubble-inner">
+              <div class="bubble-text">
+                What is the root cause of the brake failures in the Urus? I want to understand which part numbers are
+                affected, when the problem started and what the financial impact is.
+              </div>
+            </div>
+            <div class="timestamp">14:32</div>
+          </div>
+        </div>
+
+        <!-- AI MESSAGE -->
+        <div class="message" id="aiMessage" style="display:none">
+          <div class="avatar ai">C</div>
+          <div class="bubble">
+            <div class="bubble-inner" id="aiContent">
+            </div>
+            <div class="timestamp">14:33 · 847 cases analyzed</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="input-area">
+        <div class="input-wrap">
+          <textarea class="chat-input" placeholder="Ask a follow-up question about these 847 cases..." rows="1"
+            id="chatInput"></textarea>
+          <button class="send-btn" onclick="sendMessage()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <div class="input-meta">
+          <div class="context-badge">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="12" cy="12" r="10" />
+            </svg>
+            847 cases · Brake System · Urus Q3–Q4 2024
+          </div>
+          <span>Full dataset · No RAG</span>
+        </div>
+      </div>
+    </div><!-- /.main -->
+
+  </div><!-- /.workspace -->
+
+  <script src="cims_chat_demo.js"></script>
+</body>
+
+</html>
